@@ -21,7 +21,7 @@ const content = {
     workSubtitle: "Proyek yang saya kerjakan selama studi dan eksplorasi teknologi.",
     projects: [
       { title: "Simulasi VR Pembidaian Fraktur Femur", category: "GUSKA Project · Skripsi", period: "Feb 2026 — Sekarang", description: "Simulasi prosedur pembidaian fraktur femur berbasis WebXR. Mengembangkan interaksi hand-tracking dan validasi tahapan prosedur secara real-time untuk Meta Quest 2.", stack: ["Unity", "WebXR", "Blender", "Meta Quest 2"] },
-      { title: "Undangan Pernikahan Bali Dinamis", category: "Full-Stack Web", period: "Feb 2026", description: "Platform undangan digital bernuansa Bali dengan kustomisasi template dan unggah foto klien secara dinamis.", stack: ["Laravel", "React", "REST API"] },
+      { title: "Undangan Pernikahan Bali Dinamis", category: "Full-Stack Web", period: "Des 2025", description: "Platform undangan digital bernuansa Bali dengan kustomisasi template dan unggah foto klien secara dinamis.", stack: ["Laravel", "React", "REST API"] },
       { title: "Deteksi Objek Real-Time", category: "Computer Vision · Praktikum", period: "Jan — Mei 2026", description: "Membangun sistem deteksi objek real-time menggunakan Python 3.12 dan model YOLOv8 dengan dataset COCO.", stack: ["Python 3.12", "YOLOv8", "Computer Vision"] },
       { title: "Otomatisasi Penyiraman Tanaman", category: "IoT · Sistem tertanam", period: "Jan — Mei 2026", description: "Merancang sistem penyiraman otomatis berbasis servo dan sensor suhu DHT11 untuk merespons kondisi lingkungan.", stack: ["ESP32", "Servo", "DHT11"] },
       { title: "Timbangan Gantung Digital", category: "IoT · Transfer data real-time", period: "Jan — Mei 2026", description: "Membangun timbangan gantung digital menggunakan sensor HX711 dan load cell, dengan transfer data secara real-time.", stack: ["ESP32", "HX711", "Load Cell", "Real-time"] },
@@ -50,7 +50,7 @@ const content = {
     contactTitleAccent: "yang bermakna.",
     footer: "Dirancang dengan rasa ingin tahu.",
     backToTop: "Kembali ke atas",
-    portraitLabels: ["Formal", "Leader", "Kampus", "Alam terbuka"],
+    portraitLabels: ["Kampus", "Alam terbuka"],
     portraitHint: "Klik untuk membalik",
     socialLabel: "Ikuti saya",
   },
@@ -74,7 +74,7 @@ const content = {
     workSubtitle: "Projects I have built throughout my studies and technology explorations.",
     projects: [
       { title: "VR Femur Fracture Splinting Simulation", category: "GUSKA Project · Thesis", period: "Feb 2026 — Present", description: "A WebXR simulation for femur fracture splinting procedures, featuring hand tracking and real-time step validation for Meta Quest 2.", stack: ["Unity", "WebXR", "Blender", "Meta Quest 2"] },
-      { title: "Dynamic Balinese Wedding Invitation", category: "Full-Stack Web", period: "Feb 2026", description: "A Balinese-themed digital invitation platform with customizable templates and dynamic client photo uploads.", stack: ["Laravel", "React", "REST API"] },
+      { title: "Dynamic Balinese Wedding Invitation", category: "Full-Stack Web", period: "Dec 2025", description: "A Balinese-themed digital invitation platform with customizable templates and dynamic client photo uploads.", stack: ["Laravel", "React", "REST API"] },
       { title: "Real-Time Object Detection", category: "Computer Vision · Lab", period: "Jan — May 2026", description: "Built a real-time object detection system using Python 3.12 and YOLOv8 with the COCO dataset.", stack: ["Python 3.12", "YOLOv8", "Computer Vision"] },
       { title: "Automated Plant Watering", category: "IoT · Embedded Systems", period: "Jan — May 2026", description: "Designed an automatic watering system with a servo and DHT11 temperature sensor to respond to environmental conditions.", stack: ["ESP32", "Servo", "DHT11"] },
       { title: "Digital Hanging Scale", category: "IoT · Real-Time Data Transfer", period: "Jan — May 2026", description: "Built a digital hanging scale using an HX711 sensor and load cell, with real-time data transfer.", stack: ["ESP32", "HX711", "Load Cell", "Real-time"] },
@@ -103,18 +103,11 @@ const content = {
     contactTitleAccent: "that matters.",
     footer: "Made with curiosity.",
     backToTop: "Back to top",
-    portraitLabels: ["Formal", "Leader", "Campus", "Outdoors"],
+    portraitLabels: ["Campus", "Outdoors"],
     portraitHint: "Click to flip",
     socialLabel: "Follow me",
   },
 };
-
-const portraits = [
-  "/images/portrait-01-formal.jpg",
-  "/images/portrait-02-leader.jpg",
-  "/images/portrait-03-campus.jpg",
-  "/images/portrait-04-outdoor.jpg",
-];
 
 function ArrowIcon() {
   return (
@@ -150,7 +143,7 @@ function SectionLink({ to, onNavigate, children, ...props }) {
 }
 
 function App() {
-  const [photoIndex, setPhotoIndex] = React.useState(0);
+  const [isOutdoor, setIsOutdoor] = React.useState(false);
   const [language, setLanguage] = React.useState(() => localStorage.getItem("portfolio-language") === "en" ? "en" : "id");
   const [theme, setTheme] = React.useState(() => localStorage.getItem("portfolio-theme") === "dark" ? "dark" : "light");
   const t = content[language];
@@ -210,7 +203,7 @@ function App() {
     <>
       <header className="site-header">
         <SectionLink className="wordmark" to="" onNavigate={navigate} aria-label={language === "id" ? "Kembali ke beranda" : "Back to home"}>
-          BP<span>.</span>
+          GK<span>.</span>
         </SectionLink>
         <nav aria-label={language === "id" ? "Navigasi utama" : "Main navigation"}>
           {["tentang", "proyek", "keahlian", "kontak"].map((slug, index) => (
@@ -249,22 +242,24 @@ function App() {
             </div>
             <div className="hero-portrait">
               <button
-                className="portrait-switch"
+                className={`portrait-switch${isOutdoor ? " is-flipped" : ""}`}
                 type="button"
-                aria-label={`${t.portraitLabels[photoIndex]} — ${t.portraitHint}`}
-                onClick={() => setPhotoIndex((current) => (current + 1) % portraits.length)}
+                aria-label={`${t.portraitHint}: ${t.portraitLabels[isOutdoor ? 0 : 1]}`}
+                aria-pressed={isOutdoor}
+                onClick={() => setIsOutdoor((current) => !current)}
               >
                 <span className="portrait-stage" aria-hidden="true">
-                  {portraits.map((portrait, index) => (
-                    <span className={`portrait-face${index === photoIndex ? " portrait-face-active" : ""}`} key={portrait} style={{ "--photo-index": index }}>
-                      <img src={portrait} alt="" />
-                    </span>
-                  ))}
+                  <span className="portrait-face portrait-face-front">
+                    <img src="/images/portrait-03-campus.png" alt="" />
+                  </span>
+                  <span className="portrait-face portrait-face-back">
+                    <img src="/images/portrait-04-outdoor.jpg" alt="" />
+                  </span>
                 </span>
               </button>
               <div className="portrait-caption">
-                <span className="portrait-count">0{photoIndex + 1} <span>/ 04</span></span>
-                <span>{t.portraitLabels[photoIndex]}</span>
+                <span className="portrait-count">0{isOutdoor ? 2 : 1} <span>/ 02</span></span>
+                <span>{t.portraitLabels[isOutdoor ? 1 : 0]}</span>
                 <span className="portrait-hint">{t.portraitHint} <span aria-hidden="true">↻</span></span>
               </div>
             </div>
@@ -368,7 +363,7 @@ function App() {
       </main>
 
       <footer className="site-footer">
-        <SectionLink className="wordmark" to="" onNavigate={navigate}>BP<span>.</span></SectionLink>
+        <SectionLink className="wordmark" to="" onNavigate={navigate}>GK<span>.</span></SectionLink>
         <p>{t.footer} © {new Date().getFullYear()} Gusti Putu Bagus Eka Prastanto.</p>
         <a className="footer-email" href="mailto:baguseka9125@gmail.com">baguseka9125@gmail.com</a>
         <SectionLink className="footer-top-link" to="" onNavigate={navigate}>{t.backToTop} ↑</SectionLink>

@@ -98,13 +98,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .text-link { white-space: nowrap; border-bottom: 1px solid #a9a79e; padding: 0 0 8px; font-size: 11px; }
 .link-arrow { padding-left: 12px; }
 .hero-portrait { position: relative; width: min(100%, 350px); justify-self: center; animation: portrait-appear 1s .2s both; }
-.hero-portrait::before { content: ""; position: absolute; z-index: 0; inset: 20px -7px 38px 18px; border: 1px solid var(--frame-line); border-radius: 27px; transform: skewX(-7deg); }
 .portrait-switch { position: relative; z-index: 1; display: block; width: 100%; aspect-ratio: .76; padding: 0; border: 0; background: transparent; perspective: 1200px; cursor: pointer; }
 .portrait-switch:focus-visible { outline: 2px solid #9a7a4d; outline-offset: 10px; border-radius: 24px; }
 .portrait-stage { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .95s cubic-bezier(.2, .75, .2, 1); }
-.portrait-face { position: absolute; inset: 0; overflow: hidden; border-radius: 24px; backface-visibility: hidden; opacity: 0; transform: rotateY(-12deg) skewX(-7deg) scale(.98); transition: opacity .25s ease, transform .65s cubic-bezier(.2, .75, .2, 1); pointer-events: none; box-shadow: 0 18px 45px rgba(31, 29, 24, .12); }
+.portrait-switch.is-flipped .portrait-stage { transform: rotateY(180deg); }
+.portrait-face { position: absolute; inset: 0; overflow: hidden; border: 1px solid rgba(255, 255, 255, .92); border-radius: 24px; backface-visibility: hidden; transform: skewX(-7deg); pointer-events: none; box-shadow: 0 18px 45px rgba(31, 29, 24, .12); }
 .portrait-face::after { position: absolute; inset: 45% 0 0; content: ""; background: linear-gradient(transparent, rgba(20, 20, 19, .2)); pointer-events: none; }
-.portrait-face-active { opacity: 1; transform: rotateY(0deg) skewX(-7deg) scale(1); }
+.portrait-face-front { transform: skewX(-7deg); }
+.portrait-face-back { transform: rotateY(180deg) skewX(-7deg); }
 .portrait-face img { position: absolute; left: -7%; top: 0; width: 114%; height: 100%; object-fit: cover; transform: skewX(7deg) scale(1.04); }
 .portrait-caption { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 19px; color: var(--muted); font: 9px var(--mono); text-transform: uppercase; }
 .portrait-count { color: #9a7a4d; }
